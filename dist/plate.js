@@ -62,8 +62,8 @@ export class PlateRenderer {
  }
  async useFloor(name='office'){
   const plan=await this.loadFloor(name);
-  Object.assign(this,plan);this.rig=LIGHT_RIGS[name]??LIGHT_RIGS.office;
-  if(!plan.composited&&!name.startsWith('era-')){
+  Object.assign(this,plan);this.plateName=name;this.rig=LIGHT_RIGS[name]??LIGHT_RIGS.office;
+  if(!plan.composited&&!name.startsWith('era-')&&name!=='recovery'){
    // The lens and empty-room haze layers don't change with actors. Merge
    // them once at native plate resolution, not as full-window draws per frame.
    const cv=document.createElement('canvas');cv.width=this.dw;cv.height=this.dh;

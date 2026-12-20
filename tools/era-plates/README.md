@@ -18,3 +18,10 @@ use it for production beauty images. Bring the WebP and paired RGB-packed
 PNG from this directory's generated `dist/` into the game's `dist/assets/cinematic/`.
 Don't ship generated inputs, raw frames or receipts. The asset tests
 verify every route can find a unique, registered beauty/depth pair.
+
+The recovery lobby uses one common architectural plate and the same animated
+actors as the offices. Regenerate it with the registered recovery input:
+```sh
+SBB_ERA_WIDTH=1920 SBB_ERA_SAMPLES=7 blender -b -P bake-recovery.py -- inputs/recovery.json
+SBB_OIDN=/path/to/oidnDenoise python pack.py recovery
+```

@@ -20,7 +20,7 @@ Open http://localhost:8080/. On a public host, use HTTPS and upload the **conten
 
 ## Controls
 
-WASD or arrows to move, Space to release, F to operate the nearest door or switch, E for a collected power-up, R to rotate a fan, G to pick up or place it, V to display currents, and Z to change camera zoom.
+WASD or arrows to move, Space to release, F to operate the nearest door or switch, E for a collected power-up, R to rotate a fan, G to pick up or place it, V to display currents, Z to change camera zoom, and Esc (or the Pause button) to pause. Save & quit stores the current attempt and returns to the title screen.
 
 Game code, shaders, and playable assets are in `dist/`. Era geometry and offline plate bake tooling are included. Credit and license notices are bundled in `dist/ASSET-CREDITS.txt`; no private source assets or hosting credentials are included.
 
