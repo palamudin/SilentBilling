@@ -1,0 +1,77 @@
+{
+  "title": "Silent But Billable cinematic cast",
+  "frameWidth": 128,
+  "frameHeight": 196,
+  "feetAnchorPixels": [
+    64,
+    154
+  ],
+  "pixelsPerWorldMetre": 70,
+  "cols": 8,
+  "rows": 4,
+  "names": [
+    "Player",
+    "Mara",
+    "Cal",
+    "Ines",
+    "Theo",
+    "Nico",
+    "Ari",
+    "Jo"
+  ],
+  "files": [
+    "cast-0.webp",
+    "cast-1.webp",
+    "cast-2.webp",
+    "cast-3.webp",
+    "cast-4.webp",
+    "cast-5.webp",
+    "cast-6.webp",
+    "cast-7.webp"
+  ],
+  "directionRadians": [
+    0.0,
+    0.7853981633974483,
+    1.5707963267948966,
+    2.356194490192345,
+    3.141592653589793,
+    3.9269908169872414,
+    4.71238898038469,
+    5.497787143782138
+  ],
+  "rowPoses": [
+    "idle",
+    "left-foot forward",
+    "right-foot forward",
+    "seated / hands forward"
+  ],
+  "space": "World X/Z maps to Blender X/Y, height Y maps to Z. World local forward +Z maps to Blender +Y. Positive yaw rotates forward toward world +X. These unmirrored Blender images need a horizontal canvas reflection when placed on the current mirrored game camera.",
+  "orthographicViewBlender": [
+    17.1,
+    24.4,
+    23.8
+  ],
+  "license": "Original authored characters and rendered sprites from the owner-supplied Meshy source. No Renderpeople assets. No source geometry or texture files are served.",
+  "footX": 64,
+  "footY": 154,
+  "pixelsPerMetre": 70,
+  "columns": 8,
+  "mirror": true,
+  "meshys": [
+    2,
+    4,
+    5
+  ],
+  "meshysStandingOnly": true,
+  "walkRows": 8,
+  "walkFiles": [
+    "walk-0.webp",
+    "walk-1.webp",
+    "walk-2.webp",
+    "walk-3.webp",
+    "walk-4.webp",
+    "walk-5.webp",
+    "walk-6.webp",
+    "walk-7.webp"
+  ]
+}

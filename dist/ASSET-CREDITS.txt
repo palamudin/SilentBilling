@@ -1,0 +1,24 @@
+Silent But Billable — asset and engine credits
+
+Tevy (CC0 1.0):
+- Office Desk, v2 LOD0: https://tevy.dev/models/office-desk
+- Office Chair, v1 LOD0: https://tevy.dev/models/office-chair
+Mesh and encoded texture data were converted into standard GLB attributes and embedded PNG for this renderer. Designs are otherwise preserved.
+
+PropCommons / mattashes (CC0 1.0):
+- Oak/steel office desk, scaled as the reception counter.
+  https://propcommons.github.io/propcommons/assets/mattashes/office-desk/v2/
+
+Residen3d, palamudin. MIT. Pin:
+https://github.com/palamudin/Resident3d/tree/80287a51a6e3d0d6209aea3d7e0c0f80320cbf96
+The seven-vertex Ultra box hull and index order were adapted for office geometries. The upstream sim_st.wasm is included verbatim and provides the frustum math for culling cloud wisps. See RESIDEN3D-LICENSE.txt. This is a new office render path, not the complete upstream cube benchmark.
+
+People, layout, signage, plume and synthesized audio are original to this prototype. No Renderpeople assets or reference video included.
+
+Cinematic cast: original procedural coworkers plus three rendered variations of Jakov Jerkovic’s Meshy model. No model data from the separate Renderpeople lighting study is included.
+
+Creative and graphics references
+- @superalesha: Office Fart Stealth video; concept and airflow gameplay inspiration. Original video not distributed here.
+- SamG-Coder: EnglandRPG lighting studio and Hearth & Levy lighting pass. Used as references for light-transport tests and shader design; their original art and shader files are not bundled.
+  https://github.com/SamG-Coder/EnglandRPG
+  https://github.com/SamG-Coder/hearth-and-levy

@@ -1,0 +1,32 @@
+LOCAL ACTOR IMPORT
+
+Choose a locally exported, self-contained .glb for the player or office cast.
+Import stays in this browser tab's memory. It does not call an upload endpoint,
+fetch a texture, or save the selected file to cache, storage or the project.
+Reloading the game drops the imported models.
+
+Use only files you're permitted to use. The game does not include or redistribute
+Renderpeople Nathan/Sophia meshes or textures. Renderpeople's FAQ forbids making
+its 3D data available as separately downloadable or extractable files:
+https://renderpeople.com/faq/ . Do not put licensed source GLBs in the hosted
+game or share them in a game archive without the necessary rights. Its §4.3
+also restricts use in offensive or defamatory contexts, independently of data
+transfer. Local import is not a license grant: keep the fictional cast for this
+comedy setting unless your particular asset rights cover that use. Full terms:
+https://renderpeople.com/general-terms-and-conditions/
+
+Blender export: select one dressed mesh/armature, face +Z after glTF export,
+use Y Up, Format glTF Binary (.glb), and include UVs, normals and 4 weights per
+vertex. Apply any intended hairstyle/wardrobe edits first. Export ordinary
+embedded PNG/JPEG textures, without Draco, Meshopt or KTX2. Each image can be
+up to 4096 pixels per side (combined budget 32M pixels), and model up to 64 MiB
+and 250,000 rendered triangles before placement. Lower counts run better in-browser.
+
+Optional per-slot tints: separate named hair and outfit material slots; include
+Hair, Shirt, Jacket, Dress, Pants etc. in the material or mesh name, or attach
+a glTF material extras.officeSlot value of "hair" or "outfit". Atlas assets with
+one material covering skin and wardrobe must be edited in Blender instead.
+Tints multiply textures; they don't replace hair geometry or recalculate skin.
+
+Renderer v1 imports a baked default/scene skin pose. It does not replay
+embedded animation clips or simulate fitted garments.

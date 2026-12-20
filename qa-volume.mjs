@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import {Office} from './dist/sim.js';
+import {RoomVolume} from './dist/volume.js';
+import {SurfaceFilm,tuneStench} from './dist/stench.js';
+import {makeWorld,vent,supply,exhaust} from './dist/world.js';
+const raw={colliders:[],models:[]}, grilles=[vent,supply,exhaust];
+const make=(world=raw,flow=()=>[0,0],options={})=>{
+  const cfg=tuneStench(options), film=new SurfaceFilm(world,[],grilles,cfg);
+  return new RoomVolume(world,flow,film,cfg);
+};
+const ticks=(sim,n,open=false)=>{for(let i=0;i<n;i++)sim.advance(.1,open);};
+const approx=(a,b,tol=1e-6)=>assert(Math.abs(a-b)<tol,`${a} != ${b} within ${tol}`);
+const flow=make(raw,()=>[.70,.22]);
+assert(flow.release(-4,0));
+ticks(flow,3,true);
+approx(flow.stats().emitted,7.3*.3/.55);
+ticks(flow,3,true);
+approx(flow.stats().emitted,7.3);
+const initial=flow.stats();
+const airNose=flow.at(-4,0,1.2), airRoof=flow.at(-4,0,2.7);
+assert(airNose>airRoof*10);
+ticks(flow,55,true);
+const advected=flow.stats();
+assert(advected.center[0]>initial.center[0]+1.8);
+assert(advected.center[1]>initial.center[1]+.25);
+assert(advected.center[2]>initial.center[2]+.4);
+assert(advected.minimum>=0);
+assert(advected.film>initial.film*3);
+approx(advected.balance,0);
+
+const partition={colliders:[{x:0,z:0,w:.1,d:14,cover:true}],models:[]};
+const sealed=make({colliders:[{...partition.colliders[0],height:2.8}]},()=>[.95,0]);
+sealed.release(-1.4,0);ticks(sealed,180,true);
+assert.equal(sealed.at(.56,0,1.2),0,'sealed wall blocks the full volume');
+assert.equal(sealed.at(.8,0,2.45),0);
+approx(sealed.stats().balance,0);
+const hindered=make(partition,()=>[.95,0]);
+hindered.release(-1.4,0);ticks(hindered,21,true);
+const behindNose=hindered.at(.56,0,1.2);
+assert(behindNose<hindered.at(-.5,0,1.2)*.12,'partition shields the near side at nose height');
+ticks(hindered,160,true);
+assert(hindered.at(.8,0,2.45)>1e-3,'actual volume can transport over the partition');
+approx(hindered.stats().balance,0);
+
+const runoff=(x,z,v)=>{
+ const o=new Office(makeWorld(true));o.start();o.p.x=x;o.p.z=z;o.ventOpen=v;o.action('fart');o.stepFor(12);return o;
+};
+const dead=runoff(-9.83,3.10,false), vented=runoff(8.42,.2,false), bypass=runoff(8.42,.2,true);
+assert(dead.volume.markers().length>100);
+assert(dead.volume.stats().air>3);
+assert(vented.volume.stats().air<.50*bypass.volume.stats().air);
+assert(vented.volume.stats().cleared>2.3*bypass.volume.stats().cleared);
+for(const o of [dead,vented,bypass])approx(o.volume.stats().balance,0,3e-6);
+const was=dead.volume.stats();dead.volume.suppress(-7.75,3.16,2.8);
+assert(dead.volume.stats().cleaned>was.cleaned);
+assert(dead.volume.stats().air<was.air);
+approx(dead.volume.stats().balance,0,3e-6);
+dead.reset();
+assert.equal(dead.volume.stats().emitted,0);
+assert.equal(dead.surface.stats().loaded,0);
+
+const same=make(raw,()=>[.7,.22]),split=make(raw,()=>[.7,.22]);
+same.release(-4,0);split.release(-4,0);
+ticks(same,15);
+for(let i=0;i<75;i++)split.advance(.02);
+assert.deepEqual(same.mass,split.mass);
+assert.deepEqual(same.surface.film,split.surface.film);
+
+const slow=make(raw,()=>[.1,.04],{filmLife:4});
+slow.surface.film[5*4]=.7;slow.surface.active.add(5);slow.emitted=.7;
+ticks(slow,85);
+assert(slow.stats().film>0&&slow.stats().air>0);
+approx(slow.stats().balance,0);
+console.log('4,960 cells. 550 ms metered source, nose-height sampling, 3D movement, partition/over-wall path, film re-emission, exhaust bypass, suppression, reset and deterministic mass audited.');
+console.log('12-second sheltered/outlet/bypass air',...[dead,vented,bypass].map((o,i)=>i===0?was.air.toFixed(3):o.volume.stats().air.toFixed(3)));

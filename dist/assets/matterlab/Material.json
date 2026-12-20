@@ -1,0 +1,46 @@
+{
+  "model": "Matter Lab Studio 0.2",
+  "name": "Granite",
+  "mix": [
+    0.33,
+    0.45,
+    0.201,
+    0.016,
+    0.003
+  ],
+  "grain": 18,
+  "gas": 2,
+  "path": 0,
+  "heat": 0,
+  "slope": 18,
+  "mat": 0,
+  "seed": 218,
+  "cut": 0,
+  "binding": 100,
+  "cooling": 48,
+  "resolution": 512,
+  "grids": [
+    160,
+    160,
+    84
+  ],
+  "history": "Slow",
+  "surface": {
+    "step": 0,
+    "melt": 0,
+    "heat": 0,
+    "flow": 0,
+    "mass": 25590.828511834145,
+    "drift": 0
+  },
+  "maps": {
+    "Basecolor.png": "sRGB",
+    "Height.png": "linear",
+    "Normal.png": "linear",
+    "Roughness.png": "linear",
+    "Occlusion.png": "linear",
+    "Emission.png": "sRGB"
+  },
+  "normal": "Tangent space +Y",
+  "height": "cell units = (red / 255) * 6 - 3"
+}

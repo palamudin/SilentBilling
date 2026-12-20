@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/tools/era-plates/inputs/
+/tools/era-plates/raw/
+/tools/era-plates/dist/

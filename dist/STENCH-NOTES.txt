@@ -1,0 +1,43 @@
+Silent But Billable — Stench Lab
+
+The default simulation is a conservative passive tracer on a 31 × 20 × 8
+grid (0.70 × 0.70 × 0.35 m per cell), advanced in fixed 100 ms steps.
+Hold the release control to meter tracer continuously at 0.85 m; office
+workers sample at 1.20 m. The prior 0.55 s dose anchors the release rate,
+not a timer. Tap briefly or hold until pressure hits zero; passive refill
+starts only after letting go. The 2.80 m playable ceiling, source height, nose height
+and supply/return tactics follow visual evidence in Jakov's gameplay
+reference video. We did not have its source code or hidden constants.
+
+Airflow is prescribed: horizontal crossflow, simulated supply downwash,
+rising warm tracer and an upper return sink. Advective and diffusive flux
+is computed once per shared face from the previous state and applied with
+equal and opposite signs. Solid faces are closed; a low partition still
+allows transport over its top. Fresh release tracer warms initially,
+then its auxiliary buoyancy field relaxes; these are fictional game units,
+not a numerical CFD, chemistry, IAQ or safety model.
+
+Porous carpet and fabric capture more tracer and release it slowly; glass,
+metal, wood and stone use distinct responses. A bounded amount of the
+material tracer desorbs into neighboring air, so the residual follows
+airflow instead of becoming a permanent floor decal. Ventilation removes
+airborne tracer; fans and spray remove explicit tracer amounts. Render
+markers are a sample of the simulator, not its exposure or lifetime clock.
+
+The material film's old-field pairwise flux and four-float per-cell data
+layout are adapted from Matter Lab Studio, Residen3d revision 80287a5,
+benchmarks/matter-lab/src/flow.js and studio.wgsl. See RESIDEN3D-LICENSE.txt.
+The original lava temperature, stress and phase kernels do not model
+odor. No actual material absorption coefficients are asserted.
+
+At runtime:
+  office.volume.markers(limit)
+  office.volume.stats()
+  office.surface.markers(limit)
+  office.surface.stats()
+  office.setReleaseHeld(isDown) // use {cancel:true} on blur/cancel
+  office.releaseActive
+  office.configureStench({plumeLife,filmLife,airLife,filmGain,exhaustGain})
+  office.configureStench({solver:'legacy'}) // applies at next reset/shift
+The legacy lane uses parcels and approximate residual film, not 3D volume.
+Offline QA: node qa-held.mjs; node qa.mjs --hold; node qa-volume.mjs
