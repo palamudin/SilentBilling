@@ -3,7 +3,7 @@ import {lastCoworker,locateMarker} from './last-coworker.js';
 import {impactMeter} from './impact.js';
 import {readHints,learnHint,outlineFor,pickupNear,hull} from './interaction-ui.js';
 import {GpuRenderer,CanvasRenderer,loadResident,camera,project} from './renderer.js';
-import {PlateRenderer} from './plate.js';
+import {PlateRenderer} from './plate.js?v=2.2.1';
 import {box} from './world.js';
 import {recoveryFloor} from './building.js';
 import {eraRoute as officeRoute,makeEraOffice as makeOffice} from './era-world.js';
@@ -224,8 +224,8 @@ function cast(){
    ?world.models.find(m=>m.name==='chair'&&Math.hypot(m.x-n.x,m.z-n.z)<.31):null;
   if(seated){
    const dir=seated.rot;
-   result.push({...n,cast:i+1,x:seated.x,z:seated.z,dir,seated:true});
-  }else result.push({...n,cast:i+1,walking:Boolean(n.moving)});
+   result.push({...n,jamRemaining:sim.jam,cast:i+1,x:seated.x,z:seated.z,dir,seated:true});
+  }else result.push({...n,jamRemaining:sim.jam,cast:i+1,walking:Boolean(n.moving)});
  }
  return result;
 }
@@ -730,7 +730,7 @@ async function boot(){
  el('cinema').hidden=!(renderer instanceof PlateRenderer);
  await switchFloor(0);
  el('renderer').textContent=renderer.mode+(resident&&!(renderer instanceof PlateRenderer)?' · Wasm cloud culling':'');
- window.__office={get status(){return {mode:traceActive?trace.mode:renderer.mode,plate:renderer.plateName??null,resident:!!resident,phase:sim.phase,modelsLoaded,gpuFailed,departed:sim.departed,releaseHeld:sim.releaseHeld,releaseActive:sim.releaseActive,releaseQuiet:sim.releaseQuiet,lunch:sim.lunch.id,pressure:sim.p.pressure,paused:el('pauseMenu').open,floor:floorIndex+1,floors:TOTAL_FLOORS,stage:campaign.stage,era:decadeLabel(campaign.index),score:campaign.score+points()}},get ready(){return !!sim},snapshot:()=>JSON.parse(JSON.stringify({phase:sim.phase,t:sim.t,p:sim.p,staff:sim.staff.map(({name,mode,x,z,exposure,smellSignal,whiffT})=>({name,mode,x,z,exposure,smellSignal,whiffT})),field:sim.field.length,floor:world.id,lunch:sim.lunch.id,devices:sim.devices,door:sim.door,air:sim.volume?.stats()})),version:'2.2.0'};
+ window.__office={get status(){return {mode:traceActive?trace.mode:renderer.mode,plate:renderer.plateName??null,resident:!!resident,phase:sim.phase,modelsLoaded,gpuFailed,departed:sim.departed,releaseHeld:sim.releaseHeld,releaseActive:sim.releaseActive,releaseQuiet:sim.releaseQuiet,lunch:sim.lunch.id,pressure:sim.p.pressure,paused:el('pauseMenu').open,floor:floorIndex+1,floors:TOTAL_FLOORS,stage:campaign.stage,era:decadeLabel(campaign.index),score:campaign.score+points()}},get ready(){return !!sim},snapshot:()=>JSON.parse(JSON.stringify({phase:sim.phase,t:sim.t,p:sim.p,staff:sim.staff.map(({name,mode,x,z,exposure,smellSignal,whiffT})=>({name,mode,x,z,exposure,smellSignal,whiffT})),field:sim.field.length,floor:world.id,lunch:sim.lunch.id,devices:sim.devices,door:sim.door,air:sim.volume?.stats()})),version:'2.2.1'};
  if(saved)resumeTitle(saved);
  el('originalProgress').hidden=!!saved||!learned.release;
  el('play').textContent=saved?'Resume campaign':'Start shift';el('play').disabled=false;prev=performance.now();requestAnimationFrame(frame);

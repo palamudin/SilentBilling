@@ -73,5 +73,15 @@
     "walk-5.webp",
     "walk-6.webp",
     "walk-7.webp"
+  ],
+  "reactionFiles": [
+    null,
+    "react-1.webp",
+    "react-2.webp",
+    "react-3.webp",
+    "react-4.webp",
+    "react-5.webp",
+    "react-6.webp",
+    "react-7.webp"
   ]
 }

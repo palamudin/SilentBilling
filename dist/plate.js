@@ -3,6 +3,7 @@
 import {camera,project} from './renderer.js';
 import {ablationActive, ablationOpacity} from './view-camera.js';
 import {strideFrame} from './motion.js';
+import {CastReactionPose,ReactionAtlases} from './cast-rig.js';
 import {DensityLayer} from './density-layer.js';
 import {LIGHT_RIGS, atCoefficients, casterWalls, fittingLights, glassShaft, lampContribution, paneFromBox, planeProjector, reflectYaw, screenUnits, sourceVisibility} from './film-light.js';
 const WIDTH=36,HEIGHT=24,DEPTH_MIN=-8,DEPTH_RANGE=96,ACTOR_DEPTH_STRIDE=1;
@@ -23,13 +24,15 @@ function context(c,w,h){c.width=w;c.height=h;return c.getContext('2d',{willReadF
 export class PlateRenderer {
  static async make(canvas,name='office'){
   const base='./assets/cinematic/';
-  const [still,depth,meta]=await Promise.all([img(base+name+'.webp'),img(base+(name==='office'?'depth.png':name+'-depth.png')),fetch(base+'cast.json').then(r=>{if(!r.ok)throw Error('Cast manifest unavailable');return r.json();})]);
+  const [still,depth,meta]=await Promise.all([img(base+name+'.webp'),img(base+(name==='office'?'depth.png':name+'-depth.png')),fetch(base+'cast.json?v=2.2.1').then(r=>{if(!r.ok)throw Error('Cast manifest unavailable');return r.json();})]);
   const actor=await Promise.all(meta.files.map(p=>img(base+p)));
   const walking=await Promise.all((meta.walkFiles??[]).map(p=>img(base+p).catch(()=>null)));
   return new PlateRenderer(canvas,still,depth,meta,actor,walking,name);
  }
  constructor(canvas,still,depth,meta,actor,walking=[],name='office'){
   Object.assign(this,{canvas,meta,actor,walking});
+  this.castReactionPose=new CastReactionPose();
+  this.castReactionAtlases=new ReactionAtlases(meta.reactionFiles,n=>img('./assets/cinematic/'+n));
   this.ctx=canvas.getContext('2d',{alpha:false});
   this.mode='Cinematic · traced room, live glass and volume';
   this.plans=new Map([[name,Promise.resolve(this.decodePlate(still,depth))]]);
@@ -62,6 +65,7 @@ export class PlateRenderer {
  }
  async useFloor(name='office'){
   const plan=await this.loadFloor(name);
+  this.castReactionPose.clear();this.castReactionAtlases.floorChanged();
   Object.assign(this,plan);this.plateName=name;this.rig=LIGHT_RIGS[name]??LIGHT_RIGS.office;
   if(!plan.composited&&!name.startsWith('era-')&&name!=='recovery'){
    // The lens and empty-room haze layers don't change with actors. Merge
@@ -198,9 +202,10 @@ export class PlateRenderer {
    sp.setTransform(mirror?-1:1,0,0,-1,mirror?sw:0,sh);
   }else if(Boolean(mirror)!==Boolean(reflection))sp.setTransform(-1,0,0,1,sw,0);
   const walk=a.walking&&!a.seated?this.walking[a.cast]:null;
-  const row=walk?strideFrame(a.walk||0,this.meta.walkRows):a.seated&&this.meta.rows>3?3:spriteRow(a.walking,a.walk||0);
+  const reaction=walk?null:this.castReactionAtlases.read(a.cast,a.reactionRow);
+  const row=reaction?a.reactionRow:walk?strideFrame(a.walk||0,this.meta.walkRows):a.seated&&this.meta.rows>3?3:spriteRow(a.walking,a.walk||0);
   const column=yawFrame(a.dir,columns);
-  sp.drawImage(walk??this.actor[a.cast]??this.actor[0],column*fw,row*fh,fw,fh,0,0,sw,sh);
+  sp.drawImage(reaction??walk??this.actor[a.cast]??this.actor[0],column*fw,row*fh,fw,fh,0,0,sw,sh);
   const im=sp.getImageData(0,0,sw,sh),pix=im.data,u=cam.u[1],linearX=this.dw/r.w;
   const plane=reflection?.plane,pane=reflection?.pane;
   const overlay=ablate?sp.createImageData(sw,sh):null;
@@ -317,6 +322,8 @@ export class PlateRenderer {
   const {width:w,height:h}=this.canvas,c=this.ctx,r=plateRect(cam,w,h);
   c.fillStyle='#141923';c.fillRect(0,0,w,h);
   c.imageSmoothingQuality='high';c.drawImage(this.still,r.x,r.y,r.w,r.h);
+  const castTime=volume?((volume.time??0)+(volume.acc??0)):Math.max(0,...actors.map(a=>a.noseAt??0));
+  this.castReactionPose.sample(actors,castTime,volume);
   this.floorReflections(cam,r,actors,w,h);
   this.liveReflections(cam,r,actors,w,h);
   const effects=[], animateVolume=!!volume?.mass?.length;

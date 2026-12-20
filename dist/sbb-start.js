@@ -1,7 +1,7 @@
 // Classic loader: remains executable even when the module graph fails.
 (function(){
   const button=document.getElementById('play'), label=document.getElementById('bootStatus');
-  const entry=new URL('./main.js?v=2.2.0',document.currentScript.src);
+  const entry=new URL('./main.js?v=2.2.1',document.currentScript.src);
   let settled=false;
   function show(message){
     if(settled)return;
